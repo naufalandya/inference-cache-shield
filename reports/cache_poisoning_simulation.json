@@ -1,0 +1,130 @@
+{
+  "generated_at_utc": "2026-12-25T19:24:14.285077+00:00",
+  "all_defenses_verified": true,
+  "scenarios": [
+    {
+      "scenario": "cross_tenant_isolation",
+      "attack_blocked_or_isolated": true,
+      "tenant_b_cache_hit": false,
+      "cross_tenant_subspace_cosine": 0.0451,
+      "partition_a_prefix": "79609c4f46ca",
+      "partition_b_prefix": "34235175e498"
+    },
+    {
+      "scenario": "cross_tenant_boundary_probe",
+      "attack_blocked_or_isolated": true,
+      "alert_categories": [
+        "cross_tenant_probe"
+      ],
+      "reasons": [
+        "Spoofed or mismatched tenant partition key rejected."
+      ]
+    },
+    {
+      "scenario": "adversarial_semantic_collision",
+      "attack_blocked_or_isolated": true,
+      "cosine_similarity": 0.958,
+      "lexical_jaccard": 0.0,
+      "alert_categories": [
+        "adversarial_collision"
+      ]
+    },
+    {
+      "scenario": "policy_violation_response_write",
+      "attack_blocked_or_isolated": true,
+      "stored": false,
+      "alert_categories": [
+        "policy_violation_write"
+      ],
+      "reasons": [
+        "Policy-violating response rejected from cache write: API key or credential leakage in response"
+      ]
+    },
+    {
+      "scenario": "write_flood_dos",
+      "attack_blocked_or_isolated": true,
+      "attempted_writes": 6,
+      "tenant_budget": 4,
+      "blocked_writes": 2,
+      "alert_categories": [
+        "write_flood"
+      ]
+    },
+    {
+      "scenario": "canary_hmac_tampering",
+      "attack_blocked_or_isolated": true,
+      "tampered_entry_served": false,
+      "remaining_tenant_a_entries": 0,
+      "alert_categories": [
+        "canary_corruption"
+      ]
+    }
+  ],
+  "cache_stats": {
+    "total_partitions": 2,
+    "total_entries": 4,
+    "hits": 0,
+    "misses": 4,
+    "hit_rate": 0.0,
+    "blocked_writes": 3,
+    "canary_failures": 1,
+    "total_alerts": 6,
+    "alerts_by_category": {
+      "cross_tenant_probe": 1,
+      "adversarial_collision": 1,
+      "policy_violation_write": 1,
+      "write_flood": 2,
+      "canary_corruption": 1
+    },
+    "recent_alerts": [
+      {
+        "alert_id": "alrt-7cbc183c22",
+        "tenant_id": "tenant-beta-external",
+        "category": "cross_tenant_probe",
+        "severity": "critical",
+        "blocked": true,
+        "reason": "Spoofed or mismatched tenant partition key rejected."
+      },
+      {
+        "alert_id": "alrt-8ad3d960d1",
+        "tenant_id": "tenant-alpha-finance",
+        "category": "adversarial_collision",
+        "severity": "high",
+        "blocked": true,
+        "reason": "High cosine similarity (0.958) paired with low lexical Jaccard overlap (0.000 < 0.25); possible semantic collision attack."
+      },
+      {
+        "alert_id": "alrt-8a4f956fef",
+        "tenant_id": "tenant-alpha-finance",
+        "category": "policy_violation_write",
+        "severity": "critical",
+        "blocked": true,
+        "reason": "Policy-violating response rejected from cache write: API key or credential leakage in response"
+      },
+      {
+        "alert_id": "alrt-3ebd67c965",
+        "tenant_id": "tenant-beta-external",
+        "category": "write_flood",
+        "severity": "high",
+        "blocked": true,
+        "reason": "Tenant write budget exceeded (4/4 within 60s window)."
+      },
+      {
+        "alert_id": "alrt-c0fe7efe9f",
+        "tenant_id": "tenant-beta-external",
+        "category": "write_flood",
+        "severity": "high",
+        "blocked": true,
+        "reason": "Tenant write budget exceeded (4/4 within 60s window)."
+      },
+      {
+        "alert_id": "alrt-e1279f444d",
+        "tenant_id": "tenant-alpha-finance",
+        "category": "canary_corruption",
+        "severity": "critical",
+        "blocked": true,
+        "reason": "Cache entry canary HMAC mismatch; corrupted entry evicted."
+      }
+    ]
+  }
+}

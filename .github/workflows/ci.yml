@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install package and dev dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Run full pytest suite (including AST clean-architecture boundaries)
+        run: pytest -v
+
+      - name: Run CLI poisoning defense & KV side-channel verification
+        run: |
+          cache-shield simulate-poisoning --out reports/ci_poisoning.json
+          cache-shield audit-kv-timing --samples 40 --out reports/ci_kv_audit.md
+          cache-shield benchmark-profiles --requests 60 --concurrency 8 --out reports/ci_profiles.md
