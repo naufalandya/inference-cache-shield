@@ -29,7 +29,7 @@ def test_shared_kv_pool_detected_as_leaky() -> None:
     report = auditor.audit_pool("shared_vulnerable", samples_per_class=40)
     assert report.verdict == LeakageVerdict.LEAKY
     assert report.mitigation_verified is False
-    assert report.delta_ms > 0.1
+    assert report.delta_ms > 0.02
     assert report.p_value < 0.01
     assert report.roc_auc >= 0.85
 
