@@ -119,7 +119,7 @@ class KvCacheSideChannelAuditUseCase:
                 t0 = time.perf_counter()
                 _ = self._compute_kv_blocks(f"calibration-prefix-{i}")
                 cal_samples.append(time.perf_counter() - t0)
-            pad_target_sec = max(cal_samples) * 1.45 + 0.0004
+            pad_target_sec = max(cal_samples) * 2.5 + 0.0015
 
         # Victim populates secret prefix into KV pool.
         victim_key = self._pool_key(pool_mode, victim_tenant, victim_secret_prefix)
