@@ -89,7 +89,7 @@ def test_audit_side_channel_endpoint() -> None:
             app,
             "POST",
             "/v1/audit/side-channel",
-            json_body={"samples_per_class": 30},
+            json_body={"samples_per_class": 120},
         )
     )
     assert resp.status_code == 200
